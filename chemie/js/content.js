@@ -294,7 +294,7 @@ export const CHAPTERS = [
 </ul>
 <h3>Atome senden Licht aus</h3>
 <p>Um ein Elektron auf eine höhere Schale zu heben, braucht man <b>Energie</b>. Fällt es wieder zurück, wird die Energie meist als <b>Licht</b> (elektromagnetische Welle) abgegeben. Diese Energie entspricht genau dem Energieunterschied der Schalen. Darum leuchtet jedes Element in seinen eigenen Farben: Über dieses <b>Linienspektrum</b> lassen sich die Elemente erkennen.</p>
-<div class="box extra"><span class="t">Zusatzwissen zur Strahlung (in deiner Mappe auf der Seite daneben)</span>Licht ist eine elektromagnetische Welle mit <b>Wellenlänge λ</b>, <b>Amplitude A</b> (Helligkeit) und <b>Frequenz f</b>. Es gilt c = λ · f (c = Lichtgeschwindigkeit, ca. 300 000 km/s). Die Energie ist E = h · f (h = Planck’sches Wirkungsquantum): <b>Je höher die Frequenz, desto mehr Energie</b>.</div>
+<div class="box extra"><span class="t">Zusatzwissen zur Strahlung (in deiner Mappe auf der Seite daneben)</span>Licht ist eine elektromagnetische Welle mit <b>Wellenlänge λ</b>, <b>Amplitude A</b> (Helligkeit) und <b>Frequenz f</b>. Es gilt c = λ · f (c = Lichtgeschwindigkeit, ca. 300 000 km/s). Die Energie ist E = h · f (h = Planck’sches Wirkungsquantum): <b>Je höher die Frequenz, desto mehr Energie</b>. Die Intensität (Helligkeit) hängt von der Amplitude ab (Intensität ~ A²). Sichtbares Licht ist nur ein kleiner Teil des Spektrums: Wellenlängen von etwa 400 nm (violett) bis 800 nm (rot).</div>
 <h3>Das Orbitalmodell</h3>
 <p><b>Heisenberg</b> stellte die <b>Unschärferelation</b> auf: Ort und Geschwindigkeit eines Elektrons lassen sich nicht beide gleichzeitig genau bestimmen. Darum gibt es keine festen Bahnen mehr, sondern nur Räume, in denen sich die Elektronen mit hoher Wahrscheinlichkeit aufhalten.</p>
 <p><b>Orbital</b> = Raum mit der größten Aufenthaltswahrscheinlichkeit für die Elektronen (Elektronenwolke, negative Ladungswolke). Mehr dazu im Kapitel „Elektronenhülle“.</p>
@@ -347,7 +347,9 @@ export const CHAPTERS = [
         F('Wie heißt das Muster aus Farben, an dem man ein Element erkennt?', 'Linienspektrum', ['Spektrum', 'Linienspektren'], ['Periodensystem', 'Orbital', 'Isotop'])],
       [H(P.EMS),
         MC('Welche Formel zeigt die Energie von Licht (Planck)?', 'E = h · f', ['c = λ · f', 'A = p + n', 'E = m · g'], 'h = Planck’sches Wirkungsquantum, f = Frequenz. Je höher die Frequenz, desto mehr Energie.'),
-        TF('Licht mit höherer Frequenz hat mehr Energie.', true, '', 'E = h · f.')],
+        TF('Licht mit höherer Frequenz hat mehr Energie.', true, '', 'E = h · f.'),
+        MC('Wie hängen Ausbreitungsgeschwindigkeit c, Wellenlänge λ und Frequenz f zusammen?', 'c = λ · f', ['c = λ + f', 'E = h · f', 'c = λ : f'], 'c ist die Lichtgeschwindigkeit, rund 300 000 km pro Sekunde.'),
+        MATCH('Welche Größe beschreibt was bei einer Welle?', [['Wellenlänge λ', 'Abstand von Wellenberg zu Wellenberg'], ['Frequenz f', 'Anzahl der Wellen pro Sekunde'], ['Amplitude A', 'Höhe der Welle, bestimmt die Helligkeit']])],
       [H(P.ORB),
         F('Wer stellte die Unschärferelation auf?', 'Heisenberg', ['Werner Heisenberg'], ['Bohr', 'Dalton', 'Rutherford']),
         MC('Was sagt die Unschärferelation?', 'Ort und Geschwindigkeit eines Elektrons lassen sich nicht beide gleichzeitig genau bestimmen', ['Elektronen kreisen auf festen Bahnen', 'Atome sind unteilbar', 'Ein Orbital hat Platz für 2 Elektronen']),
