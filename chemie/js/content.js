@@ -220,7 +220,6 @@ export const CHAPTERS = [
 <li><b>Mount Everest</b> (niedriger Luftdruck): Wasser kocht schon bei etwa <b>70 °C</b>.</li>
 <li>Bei trockener Luft und Kälte kann <b>Schnee direkt zu Gas</b> werden (Sublimieren). In extrem kalten Nächten wird Wasserdampf direkt zu <b>Reif</b> (Resublimieren).</li>
 </ul>
-<div class="box extra"><span class="t">Zusatzwissen zum Dampfdrucktopf</span>Die 130 °C stehen so in deinem Text. Übliche Schnellkochtöpfe in der Küche erreichen meist etwa 116 bis 120 °C. Für den Test gilt die Zahl aus deiner Mappe.</div>
 <div class="box fix"><span class="t">⚠️ Genau genommen</span>Im Text steht „So verdampft Schnee bei sehr geringer Luftfeuchtigkeit“. Weil der Schnee dabei <b>nicht</b> zuerst flüssig wird, heißt das in der Chemie richtig <b>Sublimieren</b>.</div>
 `,
     video: [
@@ -294,12 +293,10 @@ export const CHAPTERS = [
 </ul>
 <h3>Atome senden Licht aus</h3>
 <p>Um ein Elektron auf eine höhere Schale zu heben, braucht man <b>Energie</b>. Fällt es wieder zurück, wird die Energie meist als <b>Licht</b> (elektromagnetische Welle) abgegeben. Diese Energie entspricht genau dem Energieunterschied der Schalen. Darum leuchtet jedes Element in seinen eigenen Farben: Über dieses <b>Linienspektrum</b> lassen sich die Elemente erkennen.</p>
-<div class="box extra"><span class="t">Zusatzwissen zur Strahlung (in deiner Mappe auf der Seite daneben)</span>Licht ist eine elektromagnetische Welle mit <b>Wellenlänge λ</b>, <b>Amplitude A</b> (Helligkeit) und <b>Frequenz f</b>. Es gilt c = λ · f (c = Lichtgeschwindigkeit, ca. 300 000 km/s). Die Energie ist E = h · f (h = Planck’sches Wirkungsquantum): <b>Je höher die Frequenz, desto mehr Energie</b>. Die Intensität (Helligkeit) hängt von der Amplitude ab (Intensität ~ A²). Sichtbares Licht ist nur ein kleiner Teil des Spektrums: Wellenlängen von etwa 400 nm (violett) bis 800 nm (rot).</div>
 <h3>Das Orbitalmodell</h3>
 <p><b>Heisenberg</b> stellte die <b>Unschärferelation</b> auf: Ort und Geschwindigkeit eines Elektrons lassen sich nicht beide gleichzeitig genau bestimmen. Darum gibt es keine festen Bahnen mehr, sondern nur Räume, in denen sich die Elektronen mit hoher Wahrscheinlichkeit aufhalten.</p>
 <p><b>Orbital</b> = Raum mit der größten Aufenthaltswahrscheinlichkeit für die Elektronen (Elektronenwolke, negative Ladungswolke). Mehr dazu im Kapitel „Elektronenhülle“.</p>
 <div class="box fix"><span class="t">⚠️ Kleine Korrektur zur Jahreszahl</span>In der Mappe steht „Heisenberg stellte 1926 das Prinzip der Unschärferelation auf“. Veröffentlicht hat Heisenberg die Unschärferelation <b>1927</b>. Falls die Jahreszahl im Test gefragt wird, schreib, was ihr im Unterricht gelernt habt.</div>
-<div class="box extra"><span class="t">Zusatzwissen (nicht in der Mappe)</span>Rutherford beschoss eine hauchdünne Goldfolie mit Alpha-Teilchen. Fast alle flogen glatt hindurch, nur sehr wenige prallten zurück. Daraus schloss er: Das Atom ist fast leer, und die Masse steckt in einem winzigen Kern.</div>
 `,
     video: [
       { intro: true, say: 'Wie sieht ein Atom aus? Wir reisen durch die Geschichte der Atommodelle.' },
@@ -396,7 +393,6 @@ export const CHAPTERS = [
 <h2>Atommassen</h2>
 <p>Atome sind unvorstellbar leicht. Deshalb gibt man ihre Masse in der <b>atomaren Masseneinheit u</b> (atomic mass unit) an. Die relativen Atommassen beziehen sich auf das Kohlenstoff-Isotop <b>C-12</b>:</p>
 <p class="center"><b>1 u = 1/12 der Masse eines C-12-Atoms = 1,6605 · 10⁻²⁷ kg</b></p>
-<div class="box extra"><span class="t">Zusatzwissen (nicht in der Mappe)</span>Ein Proton und ein Neutron wiegen je ungefähr 1 u. Ein Elektron ist etwa 1800-mal leichter. Darum steckt fast die ganze Masse eines Atoms im Kern.</div>
 `,
     video: [
       { intro: true, say: 'Jetzt schauen wir ins Atom hinein: Protonen, Neutronen und Elektronen.' },
@@ -608,7 +604,6 @@ export const CHAPTERS = [
 <h3>Die Blöcke</h3>
 <p>Je nachdem, welches Orbital zuletzt besetzt wird, teilt man das PSE in Blöcke: <b>s-Block</b> (I. und II. Hauptgruppe und Helium), <b>p-Block</b> (III. bis VIII. Hauptgruppe), <b>d-Block</b> (Nebengruppen, Übergangsmetalle), <b>f-Block</b> (Lanthanoide und Actinoide).</p>
 <div class="box fix"><span class="t">⚠️ Bitte prüfen: deine Beschriftung im PSE</span><b>„Erdalkalimetalle“</b> steht auf deinem Blatt bei der unteren Extra-Zeile (das sind die <b>Lanthanoide und Actinoide</b>). Die <b>Erdalkalimetalle</b> sind die <b>II. Hauptgruppe</b>, also die 2. Spalte (Be, Mg, Ca …).<br><b>„Zeilen“</b> steht bei einer Klammer um die Spalten der Halogene und Edelgase. Spalten sind <b>Gruppen</b>, Zeilen sind <b>Perioden</b>.<br>Richtig sind: Alkalimetalle (1. Spalte), Nebengruppen (Mitte), Hauptgruppen = Anzahl Außenelektronen, Halogene, Edelgase.</div>
-<div class="box extra"><span class="t">Zusatzwissen (nicht in der Mappe)</span>Heute sind die Elemente im PSE nach der <b>Ordnungszahl</b> (Protonenzahl) geordnet. Fast immer ist das dieselbe Reihenfolge wie nach der Atommasse. Es sind 118 Elemente bekannt.</div>
 `,
     video: [
       { intro: true, say: 'Jetzt kommt das Periodensystem. Es sieht kompliziert aus, ist aber ganz logisch.' },
@@ -931,9 +926,58 @@ export const LEARN_SRC = {
 };
 
 /* ---------- flatten questions, attach ids and sources ---------- */
+
+/* ---------- Lernziele: what Celli must be able to do (only Teststoff, only what is in the Mappe).
+   g = indices of the question groups (qs) of the chapter that train this goal. ---------- */
+export const LERNZIELE = {
+  stoffe: [
+    { t: 'Ich kann Stoffe einteilen: Stoffgemische (heterogen, homogen) und Reinstoffe (Verbindungen, Elemente), jeweils mit Beispiel.', g: [0, 2] },
+    { t: 'Ich kann erklären, was eine chemische Verbindung ist (Atome mehrerer Elemente im festen Mengenverhältnis).', g: [1] },
+  ],
+  zustaende: [
+    { t: 'Ich kenne die drei Aggregatzustände und ihre Buchstaben s, l, g.', g: [0] },
+    { t: 'Ich kann alle sechs Zustandsänderungen benennen und sagen, ob dabei Energie zugeführt oder abgegeben wird.', g: [1] },
+    { t: 'Ich weiß, wie sich Abstand, Ordnung, Anziehung und Geschwindigkeit der Teilchen von fest bis gasförmig ändern.', g: [2] },
+  ],
+  teilchen: [
+    { t: 'Ich kann das Teilchenmodell für fest, flüssig und gasförmig zeichnen und beschreiben.', g: [0] },
+    { t: 'Ich kann Schmelzen und Sieden mit Teilchenbewegung, Temperatur, Anziehungskräften und Druck erklären.', g: [1] },
+  ],
+  modelle: [
+    { t: 'Ich kann die Atommodelle der Reihe nach nennen und beschreiben: Demokrit, Dalton, Thomson, Rutherford, Bohr, Orbitalmodell.', g: [0, 1, 2, 3] },
+    { t: 'Ich kann das Schalenmodell von Bohr erklären, auch warum Atome Licht aussenden.', g: [4, 5] },
+    { t: 'Ich kann das Orbitalmodell und die Unschärferelation von Heisenberg erklären.', g: [6] },
+  ],
+  kern: [
+    { t: 'Ich kenne Protonen, Neutronen und Elektronen mit Ladung und Ort im Atom.', g: [0] },
+    { t: 'Ich kann aus Massenzahl und Ordnungszahl die Zahl der Protonen, Neutronen und Elektronen berechnen.', g: [1] },
+    { t: 'Ich kann erklären, was Ionen sind (Kation, Anion).', g: [2] },
+    { t: 'Ich kann Isotope erklären (Chlor-35 und Chlor-37) und kenne die atomare Masseneinheit u.', g: [3, 4] },
+  ],
+  huelle: [
+    { t: 'Ich kann die Elektronen eines Atoms auf die Schalen verteilen.', g: [0] },
+    { t: 'Ich kenne Orbitale (s, p, d), die Hauptquantenzahl und den Spin.', g: [1, 2] },
+    { t: 'Ich kann die drei Regeln für die Besetzung der Elektronenhülle erklären und anwenden.', g: [3] },
+  ],
+  pse: [
+    { t: 'Ich kann den Aufbau des PSE erklären (Gruppen, Perioden, Haupt- und Nebengruppen) und daraus Außenelektronen und Schalen ablesen.', g: [0] },
+    { t: 'Ich kenne die Alkalimetalle, Erdalkalimetalle, Halogene und Edelgase und die Blöcke im PSE.', g: [1] },
+  ],
+  tendenzen: [
+    { t: 'Ich kann erklären, wie sich der Atomradius in Gruppen und Perioden ändert und warum.', g: [0] },
+    { t: 'Ich kann die Ionisierungsenergie erklären, ihre Trends nennen und mit dem Atomradius verknüpfen.', g: [1] },
+    { t: 'Ich kann erklären, was die Elektronenaffinität ist.', g: [2] },
+    { t: 'Ich kann Metalle und Nichtmetalle nach Ionisierungsenergie, Elektronenaffinität und Außenelektronen unterscheiden.', g: [3] },
+  ],
+};
 for (const ch of CHAPTERS) {
   ch.q = [];
-  for (const [src, ...qs] of ch.qs) for (const q of qs) { if (!q.src) q.src = src; ch.q.push(q); }
+  ch.lz = LERNZIELE[ch.id].map((l) => ({ t: l.t }));
+  ch.qs.forEach(([src, ...qs], gi) => {
+    const lz = LERNZIELE[ch.id].findIndex((l) => l.g.includes(gi));
+    if (lz < 0) throw new Error('group without Lernziel ' + ch.id + ' ' + gi);
+    for (const q of qs) { if (!q.src) q.src = src; q.lz = lz; ch.q.push(q); }
+  });
   delete ch.qs;
 }
 for (const ch of CHAPTERS) ch.q.forEach((q, i) => { q.id = `${ch.id}-${i}`; q.ch = ch.id; });

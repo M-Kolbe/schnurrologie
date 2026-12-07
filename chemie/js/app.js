@@ -65,6 +65,25 @@ function chapterMastery(id) {
   chapterById(id).q.forEach((q) => { if (usableAt(q, 1)) keys.push(itemKey(q, 1)); if (usableAt(q, 2)) keys.push(itemKey(q, 2)); });
   return mastery(keys);
 }
+function lzQuestions(ch, i) { return ch.q.filter((q) => q.lz === i); }
+function lzMastery(ch, i) {
+  const keys = [];
+  lzQuestions(ch, i).forEach((q) => { if (usableAt(q, 1)) keys.push(itemKey(q, 1)); if (usableAt(q, 2)) keys.push(itemKey(q, 2)); });
+  return mastery(keys);
+}
+/* One card with a chapter's learning goals: tick at 80 %, tap to practise exactly that goal. */
+function lzCard(ch, withTitle = true) {
+  const c = h('div', { class: 'card lzcard' });
+  if (withTitle) c.append(h('div', { class: 'eyebrow' }, 'Lernziele · das musst du für den Test können'));
+  ch.lz.forEach((l, i) => {
+    const m = lzMastery(ch, i), pc = Math.round(m * 100);
+    c.append(h('a', { class: 'lz' + (m >= 0.8 ? ' ok' : ''), href: `#/lz/${ch.id}/${i}` },
+      h('span', { class: 'lzic', html: I(m >= 0.8 ? 'check' : 'target') }),
+      h('span', { class: 'lzt' }, l.t),
+      h('span', { class: 'lzp' }, pc + ' %')));
+  });
+  return c;
+}
 function levelMastery(ch, n) { const qs = ch.q.filter((q) => usableAt(q, n)); return qs.length ? mastery(qs.map((q) => itemKey(q, n))) : 0; }
 function chapterStatus(m) {
   if (m >= 0.8) return 'gemeistert';
@@ -160,6 +179,8 @@ const routes = [
   [/^#\/lernen\/([\w-]+)$/, learn],
   [/^#\/film\/([\w-]+)$/, film],
   [/^#\/ueben\/([\w-]+)\/(\d)$/, (id, lv) => quiz({ chapter: id, level: +lv })],
+  [/^#\/lz\/([\w-]+)\/(\d+)$/, (id, i) => quiz({ chapter: id, lz: +i })],
+  [/^#\/lernziele$/, lernzielePage],
   [/^#\/mix$/, mixIntro],
   [/^#\/mix\/los$/, () => quiz({ mix: true })],
   [/^#\/stoff$/, stoff],
@@ -233,6 +254,10 @@ function home() {
   s.append(h('div', { class: 'actions2' },
     h('a', { class: 'btn', href: '#/mix' }, ico('bolt'), 'Schnell-Runde', h('small', null, '10 Fragen gemischt')),
     h('a', { class: 'btn lav', href: '#/probe' }, ico('clock'), 'Probearbeit', h('small', null, '20 Min. mit Note'))));
+  const lzAll = CHAPTERS.flatMap((ch) => ch.lz.map((l, i) => lzMastery(ch, i)));
+  const lzOk = lzAll.filter((m) => m >= 0.8).length;
+  s.append(h('a', { class: 'card linkcard', href: '#/lernziele' }, h('div', { class: 'ic', style: { background: 'var(--good-soft, #d3f9d8)', color: 'var(--good)' }, html: I('target') }),
+    h('div', null, h('b', null, 'Deine Lernziele'), h('span', { class: 'small muted' }, `Das musst du für den Test können · ${lzOk} von ${lzAll.length} sicher`)), h('span', { class: 'go', html: I('chevR') })));
   const done = WORKSHEETS.filter((w) => sheetProgress(w) >= 0.8).length;
   s.append(h('a', { class: 'card linkcard', href: '#/stoff' }, h('div', { class: 'ic', html: I('clipboard') }),
     h('div', null, h('b', null, 'Prüfstoff Seite für Seite'), h('span', { class: 'small muted' }, `Alle Aufgaben aus deiner Mappe · ${done} von ${WORKSHEETS.length} Seiten sicher`)), h('span', { class: 'go', html: I('chevR') })));
@@ -309,6 +334,7 @@ function chapter(id) {
       h('div', { class: 'bar' }, h('i', { style: { width: Math.round(m * 100) + '%', background: ch.color } })),
       h('div', { class: 'small muted', style: { marginTop: '4px' } }, `${chapterStatus(m)} · ${Math.round(m * 100)} % sicher`))));
   s.append(h('div', { class: 'bubble', style: { margin: '14px 0 4px 8px' } }, ch.story));
+  s.append(lzCard(ch));
   const modes = h('div', { class: 'modes', style: { marginTop: '16px' } });
   const mode = (ic, t, sub, href, pct) => h('a', { class: 'mode', href }, h('div', { class: 'ic', html: I(ic) }), h('div', null, h('b', null, t), h('span', { class: 'sub' }, sub)), pct != null ? h('span', { class: 'pct' }, pct + ' %') : h('span', { class: 'go', html: I('chevR') }));
   modes.append(
@@ -389,6 +415,7 @@ function learn(id) {
   tabs('lernen');
   const s = h('div', { class: 'screen', style: { '--c': ch.color } });
   s.append(back('#/k/' + id, ch.short));
+  s.append(lzCard(ch));
   const c = h('div', { class: 'card learn', html: ch.learn });
   $$('.box', c).forEach((b) => {
     const t = $('.t', b); if (!t) return;
@@ -604,7 +631,7 @@ function mixIntro() {
   app.append(s);
 }
 
-function quiz({ chapter: cid, level, mix, sheet: sheetIdx, retry, custom }) {
+function quiz({ chapter: cid, level, mix, sheet: sheetIdx, retry, custom, lz }) {
   focusMode(true);
   tabs('ueben');
   let queue, backHref = '#/', title = '';
@@ -626,6 +653,14 @@ function quiz({ chapter: cid, level, mix, sheet: sheetIdx, retry, custom }) {
     if (!w) return nav('#/stoff');
     queue = w.tasks.map((t) => QBYID[t.ref]).filter(Boolean).map((q) => ({ q, level: usableAt(q, 2) ? 2 : 1 }));
     backHref = '#/stoff'; title = `Mappe ${w.page}`;
+  } else if (lz != null) {
+    const ch = chapterById(cid);
+    if (!ch || !ch.lz[lz]) return nav('#/lernziele');
+    const qs = lzQuestions(ch, lz);
+    const lv = mastery(qs.filter((q) => usableAt(q, 1)).map((q) => itemKey(q, 1))) >= 0.7 ? 2 : 1;
+    queue = pickSession(qs, lv, 10).map((q) => ({ q, level: lv }));
+    if (queue.length < Math.min(6, qs.length)) queue = pickSession(qs, 1, 10).map((q) => ({ q, level: 1 }));
+    backHref = '#/k/' + cid; title = 'Lernziel ' + (lz + 1);
   } else {
     queue = pickSession(chapterById(cid).q, level, 10).map((q) => ({ q, level }));
     backHref = '#/k/' + cid; title = `Stufe ${level}`;
@@ -933,6 +968,19 @@ function fullRun() {
     checkUnlocks();
   }
   cleanup = () => { $$('.sheet').forEach((x) => x.remove()); save(); snd.moodMusic(S.settings.track); };
+}
+
+/* ---------- Lernziele: all goals of the test on one page ---------- */
+function lernzielePage() {
+  tabs('lernen');
+  const s = h('div', { class: 'screen' });
+  s.append(back('#/', 'Start'), h('h1', null, 'Deine Lernziele'),
+    h('p', { class: 'muted' }, 'Genau das kommt im Chemie-Test dran: Materie, Stoffe, Verbindungen und Elemente, Aggregatzustände, Atombau mit den Atommodellen und das Periodensystem. Tippe auf ein Lernziel, um genau das zu üben. Ab 80 % ist es abgehakt.'));
+  CHAPTERS.forEach((ch, k) => {
+    s.append(h('a', { class: 'section-title', href: '#/k/' + ch.id, style: { color: ch.color, textDecoration: 'none' } }, ico(CH_ICON[ch.id]), h('span', { style: { color: 'var(--ink)' } }, `${k + 1}. ${ch.title}`)));
+    s.append(lzCard(ch, false));
+  });
+  app.append(s);
 }
 
 /* ---------- Erklärvideos ---------- */
