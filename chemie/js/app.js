@@ -1,7 +1,7 @@
 /* ChemieCoach – screens and navigation. */
 import { $, $$, h, frag, shuffle, pick, esc, daysUntil, todayStr, clamp } from './util.js';
 import { S, save, reset, addXP, rankFor, RANKS, record, item, chapterState, mastery, unlockBadge } from './store.js';
-import { CHAPTERS, CARDS, PLAN, ALL_QUESTIONS, WORKSHEETS, chapterById, LEARN_SRC } from './content.js';
+import { CHAPTERS, CARDS, PLAN, ALL_QUESTIONS, WORKSHEETS, chapterById, LEARN_SRC, ZIELE } from './content.js';
 import { DIAGRAMS, diagramSVG, numbering, highlight, partById, zoomTo } from './diagrams.js';
 import { APP_NAME, logoSVG, emblem, chapterArt, BADGES, badgeById, badgeSVG } from './brand.js';
 import { renderQuestion, pickSession, usableAt, itemKey } from './engine.js';
@@ -65,6 +65,11 @@ function chapterMastery(id) {
   chapterById(id).q.forEach((q) => { if (usableAt(q, 1)) keys.push(itemKey(q, 1)); if (usableAt(q, 2)) keys.push(itemKey(q, 2)); });
   return mastery(keys);
 }
+function zielMastery(z) {
+  const keys = [];
+  z.ch.forEach((id) => chapterById(id).q.forEach((q) => { if (usableAt(q, 1)) keys.push(itemKey(q, 1)); if (usableAt(q, 2)) keys.push(itemKey(q, 2)); }));
+  return mastery(keys);
+}
 function lzQuestions(ch, i) { return ch.q.filter((q) => q.lz === i); }
 function lzMastery(ch, i) {
   const keys = [];
@@ -74,7 +79,7 @@ function lzMastery(ch, i) {
 /* One card with a chapter's learning goals: tick at 80 %, tap to practise exactly that goal. */
 function lzCard(ch, withTitle = true) {
   const c = h('div', { class: 'card lzcard' });
-  if (withTitle) c.append(h('div', { class: 'eyebrow' }, 'Lernziele · das musst du für den Test können'));
+  if (withTitle) { const z = ZIELE.findIndex((x) => x.ch.includes(ch.id)); c.append(h('div', { class: 'eyebrow' }, `Lernziel ${z + 1}: ${ZIELE[z].t} · das gehört dazu`)); }
   ch.lz.forEach((l, i) => {
     const m = lzMastery(ch, i), pc = Math.round(m * 100);
     c.append(h('a', { class: 'lz' + (m >= 0.8 ? ' ok' : ''), href: `#/lz/${ch.id}/${i}` },
@@ -181,6 +186,7 @@ const routes = [
   [/^#\/ueben\/([\w-]+)\/(\d)$/, (id, lv) => quiz({ chapter: id, level: +lv })],
   [/^#\/lz\/([\w-]+)\/(\d+)$/, (id, i) => quiz({ chapter: id, lz: +i })],
   [/^#\/lernziele$/, lernzielePage],
+  [/^#\/ziel\/(\d)$/, (k) => quiz({ ziel: +k })],
   [/^#\/mix$/, mixIntro],
   [/^#\/mix\/los$/, () => quiz({ mix: true })],
   [/^#\/stoff$/, stoff],
@@ -254,10 +260,8 @@ function home() {
   s.append(h('div', { class: 'actions2' },
     h('a', { class: 'btn', href: '#/mix' }, ico('bolt'), 'Schnell-Runde', h('small', null, '10 Fragen gemischt')),
     h('a', { class: 'btn lav', href: '#/probe' }, ico('clock'), 'Probearbeit', h('small', null, '20 Min. mit Note'))));
-  const lzAll = CHAPTERS.flatMap((ch) => ch.lz.map((l, i) => lzMastery(ch, i)));
-  const lzOk = lzAll.filter((m) => m >= 0.8).length;
   s.append(h('a', { class: 'card linkcard', href: '#/lernziele' }, h('div', { class: 'ic', style: { background: 'var(--good-soft, #d3f9d8)', color: 'var(--good)' }, html: I('target') }),
-    h('div', null, h('b', null, 'Deine Lernziele'), h('span', { class: 'small muted' }, `Das musst du für den Test können · ${lzOk} von ${lzAll.length} sicher`)), h('span', { class: 'go', html: I('chevR') })));
+    h('div', null, h('b', null, 'Deine 4 Lernziele'), h('span', { class: 'small muted' }, `Der Teststoff von Herrn Längle · ${ZIELE.filter((z) => zielMastery(z) >= 0.8).length} von 4 sicher`)), h('span', { class: 'go', html: I('chevR') })));
   const done = WORKSHEETS.filter((w) => sheetProgress(w) >= 0.8).length;
   s.append(h('a', { class: 'card linkcard', href: '#/stoff' }, h('div', { class: 'ic', html: I('clipboard') }),
     h('div', null, h('b', null, 'Prüfstoff Seite für Seite'), h('span', { class: 'small muted' }, `Alle Aufgaben aus deiner Mappe · ${done} von ${WORKSHEETS.length} Seiten sicher`)), h('span', { class: 'go', html: I('chevR') })));
@@ -631,7 +635,7 @@ function mixIntro() {
   app.append(s);
 }
 
-function quiz({ chapter: cid, level, mix, sheet: sheetIdx, retry, custom, lz }) {
+function quiz({ chapter: cid, level, mix, sheet: sheetIdx, retry, custom, lz, ziel }) {
   focusMode(true);
   tabs('ueben');
   let queue, backHref = '#/', title = '';
@@ -653,6 +657,13 @@ function quiz({ chapter: cid, level, mix, sheet: sheetIdx, retry, custom, lz }) 
     if (!w) return nav('#/stoff');
     queue = w.tasks.map((t) => QBYID[t.ref]).filter(Boolean).map((q) => ({ q, level: usableAt(q, 2) ? 2 : 1 }));
     backHref = '#/stoff'; title = `Mappe ${w.page}`;
+  } else if (ziel != null) {
+    const z = ZIELE[ziel];
+    if (!z) return nav('#/lernziele');
+    const pool = [];
+    z.ch.forEach((id) => { const ch = chapterById(id); const lv = levelMastery(ch, 1) >= 0.7 ? 2 : 1; pickSession(ch.q.filter((q) => q.t !== 'explain'), lv, Math.ceil(12 / z.ch.length)).forEach((q) => pool.push({ q, level: lv })); });
+    queue = shuffle(pool).slice(0, 12);
+    backHref = '#/lernziele'; title = 'Lernziel ' + (ziel + 1);
   } else if (lz != null) {
     const ch = chapterById(cid);
     if (!ch || !ch.lz[lz]) return nav('#/lernziele');
@@ -974,11 +985,20 @@ function fullRun() {
 function lernzielePage() {
   tabs('lernen');
   const s = h('div', { class: 'screen' });
-  s.append(back('#/', 'Start'), h('h1', null, 'Deine Lernziele'),
-    h('p', { class: 'muted' }, 'Genau das kommt im Chemie-Test dran: Materie, Stoffe, Verbindungen und Elemente, Aggregatzustände, Atombau mit den Atommodellen und das Periodensystem. Tippe auf ein Lernziel, um genau das zu üben. Ab 80 % ist es abgehakt.'));
-  CHAPTERS.forEach((ch, k) => {
-    s.append(h('a', { class: 'section-title', href: '#/k/' + ch.id, style: { color: ch.color, textDecoration: 'none' } }, ico(CH_ICON[ch.id]), h('span', { style: { color: 'var(--ink)' } }, `${k + 1}. ${ch.title}`)));
-    s.append(lzCard(ch, false));
+  s.append(back('#/', 'Start'), h('h1', null, 'Deine 4 Lernziele'),
+    h('p', { class: 'muted' }, 'Das ist der Teststoff für den 10. Dezember, so wie ihn Herr Längle angegeben hat. Unter jedem Lernziel steht, was du dazu können musst. Tippe auf einen Punkt, um genau das zu üben. Ab 80 % ist er abgehakt.'));
+  ZIELE.forEach((z, k) => {
+    const m = zielMastery(z), pc = Math.round(m * 100);
+    const card = h('div', { class: 'card ziel' + (m >= 0.8 ? ' ok' : '') },
+      h('div', { class: 'zh' }, h('span', { class: 'zn' }, String(k + 1)), h('b', null, z.t), h('span', { class: 'lzp' }, pc + ' %')),
+      h('div', { class: 'bar' }, h('i', { style: { width: pc + '%', background: m >= 0.8 ? 'var(--good)' : 'var(--primary)' } })),
+      h('a', { class: 'btn block', href: '#/ziel/' + k, style: { margin: '10px 0 4px' } }, ico('bolt'), 'Lernziel ' + (k + 1) + ' üben'));
+    z.ch.forEach((id) => {
+      const ch = chapterById(id);
+      card.append(h('a', { class: 'zch', href: '#/k/' + id, style: { color: ch.color } }, ico(CH_ICON[id]), h('span', { style: { color: 'var(--ink)' } }, ch.title)));
+      card.append(lzCard(ch, false));
+    });
+    s.append(card);
   });
   app.append(s);
 }
