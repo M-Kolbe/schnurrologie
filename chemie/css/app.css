@@ -667,3 +667,10 @@ body.noscroll { overflow: hidden; }
 .lz .lzt { font-weight: 700; line-height: 1.35; }
 .lz.ok .lzt { color: var(--muted); }
 .lz .lzp { font-size: .85rem; color: var(--muted); font-weight: 800; white-space: nowrap; }
+.ziel { margin-top: 14px; }
+.ziel .zh { display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: center; font-family: var(--display); font-size: 1.15rem; }
+.ziel .zn { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--primary); color: #fff; font-weight: 800; }
+.ziel.ok .zn { background: var(--good); }
+.ziel .bar { margin-top: 10px; }
+.ziel .zch { display: flex; gap: 8px; align-items: center; margin-top: 14px; font-weight: 800; text-decoration: none; }
+.ziel .lzcard { margin-top: 6px; box-shadow: none; border: 1px solid var(--line); }

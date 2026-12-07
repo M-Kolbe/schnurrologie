@@ -929,6 +929,13 @@ export const LEARN_SRC = {
 
 /* ---------- Lernziele: what Celli must be able to do (only Teststoff, only what is in the Mappe).
    g = indices of the question groups (qs) of the chapter that train this goal. ---------- */
+/* The 4 Lernziele exactly as Herr Längle wrote them (Teststoff für den 10.12.26). */
+export const ZIELE = [
+  { t: 'Materie – Stoffe – Verbindungen – Elemente', ch: ['stoffe'] },
+  { t: 'Aggregatzustände', ch: ['zustaende', 'teilchen'] },
+  { t: 'Atombau (Atommodelle)', ch: ['modelle', 'kern', 'huelle'] },
+  { t: 'Periodensystem', ch: ['pse', 'tendenzen'] },
+];
 export const LERNZIELE = {
   stoffe: [
     { t: 'Ich kann Stoffe einteilen: Stoffgemische (heterogen, homogen) und Reinstoffe (Verbindungen, Elemente), jeweils mit Beispiel.', g: [0, 2] },
