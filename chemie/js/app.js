@@ -176,6 +176,31 @@ function videoList(list) {
   return c;
 }
 
+/* Feedback sheet: pull down (or tap the handle) to see the question with your marked answer, pull up for the explanation. */
+function sheetUI(el) {
+  const inner = el.querySelector('.inner');
+  const gl = h('span', { class: 'gl' });
+  const grab = h('button', { class: 'grab', type: 'button' }, h('i'), gl);
+  inner.prepend(grab);
+  let dragged = false, y0 = null, dy = 0;
+  const pad = () => requestAnimationFrame(() => { document.body.style.paddingBottom = el.isConnected ? el.offsetHeight + 16 + 'px' : ''; });
+  const setMin = (m) => {
+    el.classList.toggle('min', m);
+    gl.textContent = m ? 'Hochziehen: Erklärung zeigen' : 'Runterziehen: Frage und deine Antwort ansehen';
+    grab.setAttribute('aria-expanded', String(!m));
+    pad();
+  };
+  setMin(false);
+  grab.onclick = () => { if (dragged) { dragged = false; return; } setMin(!el.classList.contains('min')); snd.tap(); };
+  el.addEventListener('animationend', () => { el.style.animation = 'none'; }, { once: true });
+  el.addEventListener('pointerdown', (e) => { if (!e.target.closest('.grab, .head')) return; y0 = e.clientY; dy = 0; dragged = false; el.classList.add('drag'); });
+  el.addEventListener('pointermove', (e) => { if (y0 == null) return; dy = e.clientY - y0; if (Math.abs(dy) > 6) dragged = true; el.style.transform = `translateY(${Math.max(-30, dy)}px)`; });
+  const stop = () => { if (y0 == null) return; y0 = null; el.classList.remove('drag'); el.style.transform = ''; if (dy > 40) setMin(true); else if (dy < -40) setMin(false); };
+  el.addEventListener('pointerup', stop); el.addEventListener('pointercancel', stop);
+  const mo = new MutationObserver(() => { if (!el.isConnected) { document.body.style.paddingBottom = ''; mo.disconnect(); } });
+  mo.observe(document.body, { childList: true });
+}
+
 /* ================= router ================= */
 const routes = [
   [/^#?\/?$/, home],
@@ -722,7 +747,8 @@ function quiz({ chapter: cid, level, mix, sheet: sheetIdx, retry, custom, lz, zi
       h('div', { class: 'expl', html: (res.html || '') + explainMore(queue[pos].q, res) }),
       h('button', { class: 'btn', onclick: () => { el.remove(); pos++; next(); } }, ok ? 'Weiter' : 'Verstanden, weiter', ico('arrowR'))));
     document.body.append(el);
-    el.querySelector('button').focus({ preventScroll: true });
+    sheetUI(el);
+    el.querySelector('.btn').focus({ preventScroll: true });
   }
   function end() {
     focusMode(false);
@@ -860,6 +886,7 @@ function showRun() {
       h('div', { class: 'expl', html: (res.html || '') + explainMore(q, res) }),
       h('button', { class: 'btn', onclick: () => { el.remove(); if (ok) step++; else if (lives > 0) { const pool = step < 5 ? A : step < 10 ? B : C; const alt = spread(pool, 1, used)[0]; if (alt) qs[step] = alt; } if (lives <= 0) finish(false); else render(); } }, lives > 0 || ok ? 'Weiter' : 'Ergebnis', ico('arrowR'))));
     document.body.append(el);
+    sheetUI(el);
     save();
   }
   function finish(won) {
@@ -965,6 +992,7 @@ function fullRun() {
       h('div', { class: 'expl', html: (res.html || '') + explainMore(q, res) }),
       h('div', { class: 'row', style: { gap: '10px' } }, ...buttons.map((b) => { b.style.flex = '1'; return b; }))));
     document.body.append(el);
+    sheetUI(el);
   }
   function done() {
     focusMode(false);

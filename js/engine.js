@@ -163,6 +163,7 @@ const RENDER = {
     const left = shuffle(q.pairs.map((p, i) => [p[0], i]));
     const right = shuffleNot2(q.pairs.map((p, i) => [p[1], i]), left);
     let sel = null, mistakes = 0, matched = 0;
+    const tries = [];
     const grid = h('div', { class: 'pairs' });
     const colL = h('div', { class: 'col' }), colR = h('div', { class: 'col' });
     const mk = (t, i, side, col) => { const b = h('button', { class: 'pair' }, t); b.dataset.i = i; b.dataset.side = side; col.append(b); return b; };
@@ -182,6 +183,8 @@ const RENDER = {
         if (matched === q.pairs.length) finish();
       } else {
         mistakes++; snd.wrong();
+        const [l, r] = a.dataset.side === 'L' ? [a, b] : [b, a];
+        tries.push([l.textContent, r.textContent]); l.classList.add('miss'); r.classList.add('miss');
         a.classList.add('shake'); b.classList.add('shake');
         count.textContent = 'Passt nicht – versuch es nochmal';
         setTimeout(() => { a.classList.remove('shake'); b.classList.remove('shake'); count.textContent = `${matched} von ${q.pairs.length} Paaren`; }, 900);
@@ -191,7 +194,8 @@ const RENDER = {
     wrap.append(grid, count);
     function finish() {
       const score = Math.max(0, 1 - mistakes / q.pairs.length);
-      ctx.done({ score, ok: mistakes === 0, html: q.pairs.map((p) => `${esc(p[0])} → <b>${esc(p[1])}</b>`).join('<br>') + (q.ex ? `<br>${esc(q.ex)}` : ''), answer: q.pairs.map((p) => p[0] + ' → ' + p[1]).join('; ') });
+      const own = tries.length ? `<div class="tries"><b>Das hattest du verwechselt:</b><br>${tries.map(([l, r]) => `${esc(l)} ✗ ${esc(r)}`).join('<br>')}</div><b>Richtig ist:</b><br>` : '';
+      ctx.done({ score, ok: mistakes === 0, html: own + q.pairs.map((p) => `${esc(p[0])} → <b>${esc(p[1])}</b>`).join('<br>') + (q.ex ? `<br>${esc(q.ex)}` : ''), answer: q.pairs.map((p) => p[0] + ' → ' + p[1]).join('; ') });
     }
   },
   order(q, ctx, wrap) {

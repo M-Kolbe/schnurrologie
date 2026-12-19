@@ -402,6 +402,19 @@ table.formula tr.lower td { padding-top: 7px; }
 .sheet .head svg.emblem { width: 48px; height: 48px; flex: none; }
 .sheet .expl { font-weight: 500; margin-bottom: 12px; max-height: 34vh; overflow: auto; }
 .sheet .btn { width: 100%; }
+.sheet { transition: transform .22s ease; }
+.sheet.drag { transition: none; }
+.sheet .grab { display: block; width: 100%; margin: -8px 0 6px; padding: 4px 0 2px; border: 0; background: none; color: inherit; font: inherit; font-size: .78rem; font-weight: 700; opacity: .75; cursor: grab; touch-action: none; }
+.sheet .grab i { display: block; width: 44px; height: 5px; margin: 0 auto 4px; border-radius: 3px; background: currentColor; opacity: .45; }
+.sheet .head { touch-action: none; }
+.sheet.ok .grab { color: var(--good); }
+.sheet.bad .grab { color: var(--bad); }
+.sheet.min .expl { display: none; }
+.sheet.min .head { font-size: 1.05rem; margin-bottom: 8px; }
+.sheet.min .head svg.emblem { width: 32px; height: 32px; }
+.sheet .tries { margin-bottom: 8px; padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, var(--bad) 12%, transparent); }
+.pair.miss { border-color: #f08c00; }
+.pair.done.miss { border-color: #f08c00; background: color-mix(in srgb, #f08c00 14%, var(--card)); color: var(--ink); }
 .sheet.ok .btn { --primary: var(--good); }
 .sheet.bad .btn { --primary: var(--bad); --primary-ink: #fff; }
 @keyframes up { from { transform: translateY(100%); } to { transform: none; } }
