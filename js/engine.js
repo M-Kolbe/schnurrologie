@@ -373,6 +373,7 @@ const RENDER = {
       const act = actions('Prüfen', () => {
         act.btn.disabled = true;
         let pts = 0;
+        S.forEach((s) => { s.el.classList.remove('sel'); mk(s.p.id)?.classList.remove('sel'); });
         S.forEach((s) => {
           const r = matchAnswer(s.val.value, s.p.alts.concat([s.p.name]));
           s.val.disabled = true;
