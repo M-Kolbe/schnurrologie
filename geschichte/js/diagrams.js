@@ -265,8 +265,8 @@ export const DIAGRAMS = {
     parts: [
       { id: 'patron', name: 'Patron', alts: ['Patron', 'der Patron', 'Schutzherr'], at: [180, 140], mk: [70, 60], info: 'Ein reicher Patrizier. Er unterstützt seine Klienten mit Essen, Geld und Arbeit.' },
       { id: 'klient', name: 'Klient', alts: ['Klient', 'Klienten', 'der Klient'], at: [720, 140], mk: [830, 60], info: 'Ein armer Mensch, der sich an einen Patron wendet, um Essen, Geld und Arbeit zu bekommen.' },
-      { id: 'gabe', name: 'Essen, Geld und Arbeit', alts: ['Essen, Geld und Arbeit', 'Essen Geld Arbeit', 'Essen, Geld, Arbeit', 'Unterstützung', 'Hilfe'], at: [350, 150], mk: [300, 70], info: 'Das gibt der Patron dem Klienten.' },
-      { id: 'stimme', name: 'Wahlstimme', alts: ['Wahlstimme', 'Stimme', 'seine Stimme', 'die Wahlstimme', 'Stimmen'], at: [450, 290], mk: [450, 210], info: 'Das gibt der Klient dem Patron: Er wählt ihn oder seine Leute.' },
+      { id: 'gabe', name: 'Essen, Geld und Arbeit', alts: ['Essen, Geld und Arbeit', 'Essen Geld Arbeit', 'Essen, Geld, Arbeit', 'Unterstützung', 'Hilfe'], at: [450, 150], mk: [560, 108], info: 'Das gibt der Patron dem Klienten.' },
+      { id: 'stimme', name: 'Wahlstimme', alts: ['Wahlstimme', 'Stimme', 'seine Stimme', 'die Wahlstimme', 'Stimmen'], at: [450, 290], mk: [510, 338], info: 'Das gibt der Klient dem Patron: Er wählt ihn oder seine Leute.' },
     ],
   },
   italien: {

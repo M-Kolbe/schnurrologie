@@ -94,7 +94,38 @@ export function matchAnswer(input, answers) {
     if (d < bestD) { bestD = d; best = a; }
   }
   const ok = bestD <= tolerance(norm(best).length);
+  if (!ok) {
+    /* Several words, any order: "Arbeit, Essen, Geld" = "Essen, Geld und Arbeit". */
+    for (const a of answers) {
+      const r = sameWords(input, a);
+      if (r) return { ok: true, exact: r === 'exact', best: answers[0], near: a, dist: 0 };
+    }
+  }
   return { ok, exact: false, best: answers[0], near: best, dist: bestD };
+}
+
+const FILL = new Set(['und', 'oder', 'sowie', 'u', 'der', 'die', 'das', 'den', 'dem', 'des', 'ein', 'eine', 'einen', 'einem']);
+function words(s) {
+  return String(s || '').toLowerCase()
+    .replace(/ß/g, 'ss').replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue')
+    .replace(/[’'`´]/g, '').replace(/\(.*?\)/g, ' ')
+    .replace(/[.,;:!?"„“”/\\+*_–&-]/g, ' ')
+    .split(/\s+/).filter((w) => w && !FILL.has(w));
+}
+/* 'exact' if the same words in another order, 'near' with small typos, null otherwise. */
+function sameWords(input, answer) {
+  const a = words(answer), x = words(input);
+  if (a.length < 2 || x.length !== a.length) return null;
+  const left = [...a];
+  let exact = true;
+  for (const w of x) {
+    let bi = -1, bd = 1e9;
+    left.forEach((y, i) => { const d = lev(w, y); if (d < bd) { bd = d; bi = i; } });
+    if (bi < 0 || bd > tolerance(left[bi].length)) return null;
+    if (bd) exact = false;
+    left.splice(bi, 1);
+  }
+  return exact ? 'exact' : 'near';
 }
 
 /* Days between today and a date string (YYYY-MM-DD), local time. */
